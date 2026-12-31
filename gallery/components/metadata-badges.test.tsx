@@ -82,17 +82,16 @@ test("filter controls expose names and selected state", () => {
       filters={{ ...DEFAULT_FILTERS, era: "Modern" }}
       onChange={() => undefined}
       onStatusChange={() => undefined}
-      resultCount={50}
-      totalCount={50}
       types={["General"]}
     />,
   );
 
-  assert.match(markup, /aria-label="Status filter"[^>]*role="group"/);
-  assert.match(markup, /aria-pressed="true"[^>]*>active<\/button>/);
-  assert.match(markup, /aria-label="Type filter"[^>]*role="group"/);
-  assert.match(markup, /aria-pressed="true"[^>]*>All<\/button>/);
-  assert.match(markup, /<label[^>]*><span[^>]*>Era<\/span><select[^>]*>/);
+  assert.match(markup, /aria-label="Filters"[^>]*role="group"/);
+  for (const name of ["Status", "Type", "Complexity", "Era"]) {
+    assert.match(markup, new RegExp(`<select aria-label="${name}"`));
+  }
+  assert.match(markup, /<option value="active" selected="">Active<\/option>/);
+  assert.match(markup, /<option value="" selected="">All types<\/option>/);
   assert.match(markup, /<option value="">All eras<\/option>/);
   assert.match(markup, /<option value="Modern" selected="">Modern<\/option>/);
 });

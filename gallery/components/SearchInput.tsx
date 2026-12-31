@@ -41,11 +41,14 @@ export function SearchInput({ value, onChange }: SearchInputProps) {
         type="text"
         value={local}
         onChange={handleChange}
-        placeholder="Search styles..."
-        className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-gray-400"
+        aria-label="Search styles"
+        placeholder="Search by name, era or product type"
+        className="w-full h-11 pl-10 pr-10 rounded-lg border border-gray-400 dark:border-gray-500 bg-white dark:bg-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-gray-500 dark:placeholder:text-gray-400"
       />
       {local && (
         <button
+          type="button"
+          aria-label="Clear search"
           onClick={() => {
             setLocal("");
             onChange("");

@@ -20,12 +20,14 @@
     "lib/parseStyles.ts",
     "lib/filterStyles.ts",
     "lib/parseStyles.test.ts",
-    "lib/nestedControl.ts",
+    "lib/specimens.ts",
     "components/MetadataBadges.tsx",
     "components/FilterBar.tsx",
-    "components/StyleCardTitle.tsx",
+    "components/StyleDetails.tsx",
+    "components/StyleSpecimen.tsx",
+    "components/StyleTile.tsx",
     "components/StyleStatusBadge.tsx",
     "components/metadata-badges.test.tsx",
-    "components/style-card.test.tsx"
+    "components/style-tile.test.tsx"
   ]
 }
